@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This dog isn&#39;t listed any more</title>
+<meta name="description" content="See the foster dogs still looking for homes.">
+<meta property="og:title" content="This dog isn&#39;t listed any more">
+<meta property="og:description" content="See the foster dogs still looking for homes.">
+<meta property="og:url" content="https://meetthefosters.github.io/">
+
+<meta name="theme-color" content="#bfe8f0">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/name.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<main><header class="between"><div class="page"><h1>This dog isn't listed any more</h1><p class="lead">That usually means good news: a new home.</p><a class="button" href="/">See dogs still looking</a></div></header></main>
+<footer><div class="page"><p>I'm a volunteer foster, and this is my own page. It isn't run by Pinellas County Animal Services, and the shelter makes all adoption decisions.</p></div></footer>
+<script>
+function timeSince(from, now = new Date()) {
+  const [y, m, d = 1] = String(from).split('-').map(Number);
+  let months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+  if (now.getDate() < d) months -= 1;
+  if (months < 1) return 'less than a month';
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  const say = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+  if (!years) return say(rest, 'month');
+  if (!rest || years >= 5) return say(years, 'year');
+  return `${say(years, 'year')} ${say(rest, 'month')}`;
+}
+for (const el of document.querySelectorAll('[data-since]')) el.textContent = timeSince(el.dataset.since);
+const action = document.querySelector('.main-action'), bar = document.querySelector('.bar');
+if (action && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(action);
+// A big play button instead of the browser's controls, which cover the picture until the video starts.
+for (const box of document.querySelectorAll('.video')) {
+  const video = box.querySelector('video'), play = document.createElement('button');
+  play.type = 'button'; play.className = 'play'; play.setAttribute('aria-label', 'Play video');
+  video.controls = false;
+  play.onclick = () => { play.remove(); video.controls = true; video.focus(); video.play(); };
+  box.append(play);
+}
+</script>
+</body>
+</html>
